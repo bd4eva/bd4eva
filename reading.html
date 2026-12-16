@@ -383,6 +383,68 @@
   .star-filled { color: var(--accent); }
   .star-empty  { color: #2a2a2a; }
 
+  /* ── REVIEW COMMENT (finished books only; absent when no review) ── */
+  .book-review {
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .book-review-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #c9c6bf;            /* softer than title #f0ede6; ~11:1 on #080808 */
+    white-space: pre-line;     /* keep paragraph breaks from plain text */
+    overflow-wrap: anywhere;   /* long URLs/words never cause horizontal scroll */
+    max-width: 100%;
+  }
+  .book-review-text:focus { outline: none; }
+  .book-review-text.is-clamped {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+  .book-review-text[hidden] { display: none; }  /* must follow .is-clamped */
+  .book-review-toggle,
+  .book-review-spoiler {
+    background: none;
+    border: none;
+    padding: 0 16px 0 0;
+    min-height: 44px;          /* tap target */
+    min-width: 44px;
+    margin: -10px 0 -14px;     /* keep visual spacing tight; target spills into card padding */
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .book-review-toggle {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .book-review-toggle[hidden] { display: none; }
+  .book-review-spoiler {
+    margin: -11px 0 -14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .book-review-spoiler-cta { color: var(--accent); font-style: normal; }
+  .book-review-toggle:hover,
+  .book-review-spoiler:hover { opacity: 0.8; }
+  .book-review-toggle:focus-visible,
+  .book-review-spoiler:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
   /* ── RANKED CARD ── */
   #ranked-card-slot {
     max-width: 900px;
@@ -713,11 +775,104 @@ function buildYearSection(year, books) {
         </div>
       </div>
     `;
+    const reviewEl = buildReview(ub.review);
+    if (reviewEl) card.querySelector('.book-info').appendChild(reviewEl);
     list.appendChild(card);
   });
 
   return section;
 }
+
+// ── Review comment ──
+// Plain text only (textContent, never innerHTML). Returns null when there is
+// no usable review so the card renders exactly as before.
+let reviewSeq = 0;
+function buildReview(review) {
+  if (!review || typeof review.text !== 'string') return null;
+  const text = review.text.replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  if (!text) return null;
+
+  const id = `review-${++reviewSeq}`;
+  const wrap = document.createElement('div');
+  wrap.className = 'book-review';
+
+  const p = document.createElement('div');
+  p.className = 'book-review-text is-clamped';
+  p.id = id;
+  p.tabIndex = -1;
+  p.textContent = text;
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'book-review-toggle';
+  toggle.textContent = 'More';
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-controls', id);
+  toggle.hidden = true;
+  toggle.addEventListener('click', () => {
+    const expand = p.classList.contains('is-clamped');
+    p.classList.toggle('is-clamped', !expand);
+    toggle.textContent = expand ? 'Less' : 'More';
+    toggle.setAttribute('aria-expanded', String(expand));
+  });
+
+  if (review.spoiler) {
+    const spoiler = document.createElement('button');
+    spoiler.type = 'button';
+    spoiler.className = 'book-review-spoiler';
+    spoiler.setAttribute('aria-expanded', 'false');
+    spoiler.setAttribute('aria-controls', id);
+    // One inner span so the space survives (flex would collapse it).
+    const label = document.createElement('span');
+    const cta = document.createElement('span');
+    cta.className = 'book-review-spoiler-cta';
+    cta.textContent = 'tap to read';
+    label.append('Contains spoilers, ', cta);
+    spoiler.append(label);
+    p.hidden = true;
+    spoiler.addEventListener('click', () => {
+      spoiler.remove();
+      p.hidden = false;
+      checkReviewOverflow(wrap);
+      p.focus();
+    });
+    wrap.append(spoiler, p, toggle);
+  } else {
+    wrap.append(p, toggle);
+  }
+  return wrap;
+}
+
+// Show the More/Less toggle only when the clamped text actually overflows.
+function checkReviewOverflow(wrap) {
+  const p = wrap.querySelector('.book-review-text');
+  const toggle = wrap.querySelector('.book-review-toggle');
+  if (!p || !toggle || p.hidden) return;
+  const wasClamped = p.classList.contains('is-clamped');
+  if (!wasClamped) p.classList.add('is-clamped');
+  const overflows = p.scrollHeight > p.clientHeight + 1;
+  if (!wasClamped) p.classList.remove('is-clamped');
+  toggle.hidden = !overflows;
+  if (!overflows && !wasClamped) {
+    // Expanded text that no longer needs a toggle: reset to the default state.
+    p.classList.add('is-clamped');
+    toggle.textContent = 'More';
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+}
+
+function checkAllReviews() {
+  document.querySelectorAll('.book-review').forEach(checkReviewOverflow);
+}
+
+let reviewResizeFrame = 0;
+let reviewLastWidth = window.innerWidth;
+window.addEventListener('resize', () => {
+  if (window.innerWidth === reviewLastWidth) return; // ignore mobile URL-bar height changes
+  reviewLastWidth = window.innerWidth;
+  cancelAnimationFrame(reviewResizeFrame);
+  reviewResizeFrame = requestAnimationFrame(checkAllReviews);
+});
 
 async function load() {
   const content = document.getElementById('content');
@@ -789,6 +944,8 @@ async function load() {
 
     const sortedYears = Object.keys(byYear).sort((a, b) => b - a);
     sortedYears.forEach(year => content.appendChild(buildYearSection(year, byYear[year])));
+    checkAllReviews();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(checkAllReviews);
 
     // Build year nav
     const yearNav = document.getElementById('yearNav');
