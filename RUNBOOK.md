@@ -213,6 +213,25 @@ explicitly asks for a refresh.
   needed for that file. The token that *was* briefly exposed in
   plaintext source is dead — it was revoked as part of the June 2026
   rotation, so its presence in old commits is no longer a live risk.
+- **Book reviews on `reading.html` come from a separate, fail-soft
+  query.** `api/books.js` runs `QUERY_REVIEWS` alongside the main
+  finished-books query and attaches `{ text, spoiler }` to each book as
+  `ub.review`, matched by `user_book` id. Keep it separate: a GraphQL
+  query with one bad field fails entirely, so folding the review fields
+  into `QUERY` would let a Hardcover schema change take down the whole
+  page (and `tiers.html`, which uses the same endpoint). Rules:
+  - **Public only.** The query filters `privacy_setting_id: 1` (1 =
+    Public, 2 = Followers only, 3 = Private). Never request
+    `private_notes`.
+  - **Use `review_raw`, not `review`.** `review_raw` is plain text;
+    `review` is HTML (`<p>…</p>`). There is no `review_html` field.
+    The page renders with `textContent` only, never `innerHTML`.
+  - **Spoilers** use `review_has_spoilers` and show "Contains spoilers,
+    tap to read" until tapped.
+  - **CSS order matters:** `.book-review-text[hidden]` must stay
+    *after* `.book-review-text.is-clamped`. Both rules have the same
+    specificity, so the clamp's `display: -webkit-box` would otherwise
+    override `hidden` and show spoiler text before the tap.
 
 ---
 
@@ -231,3 +250,13 @@ explicitly asks for a refresh.
   `"HARDCOVER_TOKEN env var is not set"` message if the variable is
   missing entirely — that's the fastest signal something's wrong with
   the env var rather than the token's validity.
+- **A new Hardcover review (or rating, or finished book) isn't showing
+  yet:** this is caching, not a bug. `/api/books` sends
+  `Cache-Control: s-maxage=3600, stale-while-revalidate`, so Vercel's
+  edge serves a cached copy for up to **1 hour**. After that, the next
+  visitor still gets the stale copy while Vercel refreshes in the
+  background, and the visit after that shows the update. Browsers don't
+  cache it (they get `max-age=0`), so a hard reload won't help. To show
+  it immediately, redeploy (any push to `main`, or Vercel's
+  **Redeploy** button), which clears the edge cache. Only public
+  reviews appear (see §8).
