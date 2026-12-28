@@ -42,12 +42,6 @@
               "title": "The Eye of the Bedlam Bride"
             },
             {
-              "title": "A Parade of Horribles"
-            },
-            {
-              "title": "This Inevitable Ruin"
-            },
-            {
               "title": "The Butcher's Masquerade"
             },
             {
@@ -55,6 +49,36 @@
               "author": "Madeline Miller",
               "hardcover_id": "383598",
               "cover_url": "https://assets.hardcover.app/editions/187333/9694237244087422-circe.jpg"
+            },
+            {
+              "title": "Between Two Fires",
+              "author": "Christopher Buehlman",
+              "hardcover_id": "482996",
+              "cover_url": "https://assets.hardcover.app/edition/31226759/b5c11857-846b-41d8-bb3f-d10d18ffa30c.png"
+            },
+            {
+              "title": "There Is No Antimemetics Division",
+              "author": "qntm",
+              "hardcover_id": "455735",
+              "cover_url": "https://assets.hardcover.app/external_data/193765/b3af02e08dc537afe1627e9cc6a20131874e056d.jpeg"
+            },
+            {
+              "title": "The Gone World",
+              "author": "Tom Sweterlitsch",
+              "hardcover_id": "47278",
+              "cover_url": "https://assets.hardcover.app/editions/30404856/2814039534798139.jpg"
+            },
+            {
+              "title": "The Exorcist's House",
+              "author": "Nick Roberts",
+              "hardcover_id": "640589",
+              "cover_url": "https://assets.hardcover.app/edition/30618865/content.jpeg"
+            },
+            {
+              "title": "The Black Farm",
+              "author": "Elias Witherow",
+              "hardcover_id": "785240",
+              "cover_url": "https://assets.hardcover.app/edition/30789350/752517d5-0560-465b-8922-ecc415e0a2cd.jpg"
             },
             {
               "title": "James",
@@ -74,16 +98,22 @@
           "id": "really_liked",
           "books": [
             {
-              "title": "Between Two Fires",
-              "author": "Christopher Buehlman",
-              "hardcover_id": "482996",
-              "cover_url": "https://assets.hardcover.app/editions/30423309/5478029573138530.jpg"
+              "title": "This Inevitable Ruin",
+              "author": "Matt Dinniman",
+              "hardcover_id": "1464466",
+              "cover_url": "https://assets.hardcover.app/edition/32042174/54ee7e48-38e1-4303-824a-7da6156f5bfe.png"
             },
             {
-              "title": "Thrilling Tales of Modern Men: Stories",
-              "author": "Danny McBride",
-              "hardcover_id": "2582169",
-              "cover_url": "https://assets.hardcover.app/book/2582169/021e9249-9a44-4ed7-8949-13bbcba0d062.jpeg"
+              "title": "A Parade of Horribles",
+              "author": "Matt Dinniman",
+              "hardcover_id": "1817542",
+              "cover_url": "https://assets.hardcover.app/edition/32462067/40a20ed0-0786-4425-b775-0af66472e853.jpg"
+            },
+            {
+              "title": "Mother Night",
+              "author": "Kurt Vonnegut",
+              "hardcover_id": "80091",
+              "cover_url": "https://assets.hardcover.app/edition/26790089/e72b1c16a366e3e7b2cf1ab3527d9fd8d4cdf247.jpeg"
             },
             {
               "title": "Incidents Around the House",
@@ -92,13 +122,28 @@
               "cover_url": "https://assets.hardcover.app/edition/31201084/17ca48e9-36d0-46f9-aa96-26f8710cba1f.jpg"
             },
             {
+              "title": "Thrilling Tales of Modern Men: Stories",
+              "author": "Danny McBride",
+              "hardcover_id": "2582169",
+              "cover_url": "https://assets.hardcover.app/book/2582169/021e9249-9a44-4ed7-8949-13bbcba0d062.jpeg"
+            },
+            {
               "title": "Red Rabbit",
               "author": "Alex Grecian",
               "hardcover_id": "881155",
               "cover_url": "https://assets.hardcover.app/edition/30899997/3be1574c63c4e0bf326afcb69416a0a6f58e2fc1.jpeg"
             },
             {
-              "title": "Mother Night"
+              "title": "Blacktail",
+              "author": "Scott Hawkins",
+              "hardcover_id": "2330092",
+              "cover_url": "https://assets.hardcover.app/edition/32583590/2f152466-9e73-4b3e-8330-d778281980ff.jpg"
+            },
+            {
+              "title": "The September House",
+              "author": "Carissa Orlando",
+              "hardcover_id": "746653",
+              "cover_url": "https://assets.hardcover.app/editions/30744297/5245728604377031.jpg"
             },
             {
               "title": "Pines",
@@ -119,16 +164,10 @@
               "cover_url": "https://assets.hardcover.app/edition/23959086/a129e91093231fcfa21c51c2195fcae2e4a56969.jpeg"
             },
             {
-              "title": "The September House",
-              "author": "Carissa Orlando",
-              "hardcover_id": "746653",
-              "cover_url": "https://assets.hardcover.app/editions/30744297/5245728604377031.jpg"
-            },
-            {
               "title": "Father",
               "author": "Douglass Hoover",
               "hardcover_id": "3008819",
-              "cover_url": "https://assets.hardcover.app/external_data/4405653/41662d099a091a056d9261dde5950bc9b9d799e9.jpeg"
+              "cover_url": "https://assets.hardcover.app/external_data/4333188/9b5f9014b7dc6cf427615137e38c3b7d3fe4284e.jpeg"
             }
           ]
         },
@@ -152,6 +191,18 @@
               "author": "David Sodergren",
               "hardcover_id": "2573746",
               "cover_url": "https://assets.hardcover.app/edition/32873578/09335da8-b2aa-4570-825e-764a63210bae.jpg"
+            },
+            {
+              "title": "Slaughterhouse-Five, or The Children's Crusade: A Duty-Dance with Death",
+              "author": "Kurt Vonnegut",
+              "hardcover_id": "122240",
+              "cover_url": "https://assets.hardcover.app/edition/17079379/6cd33f6e07aae9f2a3f5299de4fe48c07571dd66.jpeg"
+            },
+            {
+              "title": "Return To The Black Farm",
+              "author": "Elias Witherow",
+              "hardcover_id": "898662",
+              "cover_url": "https://assets.hardcover.app/edition/31640403/ca409dbac983b0d31719da64fe28732b7be12763.jpeg"
             }
           ]
         },
@@ -187,6 +238,12 @@
               "author": "Adam Cesare",
               "hardcover_id": "653433",
               "cover_url": "https://assets.hardcover.app/external_data/255711/b24121ae5799bb61e5edfaf2a6f471b9bad867bc.jpeg"
+            },
+            {
+              "title": "So Late in the Day: Stories of Women and Men",
+              "author": "Claire Keegan",
+              "hardcover_id": "2354631",
+              "cover_url": "https://assets.hardcover.app/external_data/61616460/c1e84838efcc3a876b22f44a5407ae07c3475f1d.jpeg"
             }
           ]
         },
